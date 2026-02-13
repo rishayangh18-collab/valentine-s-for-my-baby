@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Gunu 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    color:white;
+    background:black;
+}
+
+/* Background slideshow */
+#slideshow{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    transition:background-image 1s ease-in-out;
+    animation:slowZoom 20s infinite alternate ease-in-out;
+    z-index:-1;
+}
+
+@keyframes slowZoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+/* Soft overlay */
+#darkOverlay{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.35);
+    z-index:0;
+}
+
+/* Envelope screen */
+#envelopeScreen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    z-index:5;
+    text-align:center;
+}
+
+/* Intro text */
+#introText{
+    font-size:28px;
+    margin-bottom:40px;
+    color:white;
+    text-shadow:0 0 15px rgba(255,255,255,0.8);
+    animation:fadeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeGlow{
+    from{opacity:0.7;}
+    to{opacity:1;}
+}
+
+/* Cute Envelope */
+#envelope{
+    width:260px;
+    height:170px;
+    background:#fff0f5;
+    position:relative;
+    border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    cursor:pointer;
+    transition:all 0.8s ease;
+    animation:floatEnvelope 3s ease-in-out infinite;
+}
+
+@keyframes floatEnvelope{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* Flap */
+#envelope:before{
+    content:"";
+    position:absolute;
+    top:-85px;
+    left:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-bottom:85px solid #ff8fab;
+}
+
+/* Heart seal */
+#envelope:after{
+    content:"💖";
+    position:absolute;
+    top:55px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:30px;
+}
+
+/* Open animation */
+#envelope.open{
+    transform:scale(1.5) rotateX(180deg);
+    opacity:0;
+}
+
+/* Layout */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    box-sizing:border-box;
+    z-index:1;
+}
+
+h1{
+    margin-top:10px;
+    text-shadow:0 0 20px pink;
+}
+
+#letterContainer{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.line{
+    font-size:26px;
+    margin:10px 0;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.line.show{
+    animation:floatUp 3s ease forwards;
+}
+
+@keyframes floatUp{
+    0%{opacity:0;transform:translateY(40px);}
+    40%{opacity:1;transform:translateY(0);}
+    100%{opacity:1;transform:translateY(-15px);}
+}
+
+#proposal{
+    display:none;
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d88;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff1a66;
+}
+
+#celebration{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:rgba(0,0,0,0.6);
+    z-index:10;
+}
+
+#celebration h1{
+    font-size:48px;
+    text-shadow:0 0 25px pink;
+}
+
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:floatHeart 4s linear infinite;
+}
+
+@keyframes floatHeart{
+    0%{transform:translateY(100vh) scale(1);}
+    100%{transform:translateY(-10vh) scale(1.5);}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="thousandyears.mp3" type="audio/mpeg">
+</audio>
+
+<div id="slideshow"></div>
+<div id="darkOverlay"></div>
+
+<!-- Envelope -->
+<div id="envelopeScreen">
+    <div id="introText">I’ve got something for you… 💌</div>
+    <div id="envelope"></div>
+</div>
+
+<!-- Letter screen -->
+<div class="overlay">
+    <h1>My most sweetest Gunu 💖</h1>
+    <div id="letterContainer"></div>
+
+    <div id="proposal">
+        <h2>Will you be my Valentine? 💍💖</h2>
+        <button onclick="celebrate()">YES 💕</button>
+        <button onclick="celebrate()">AND YES 💖</button>
+    </div>
+</div>
+
+<div id="celebration">
+    <h1>She Said YES 💖✨</h1>
+</div>
+
+<script>
+const envelope=document.getElementById("envelope");
+const envelopeScreen=document.getElementById("envelopeScreen");
+const music=document.getElementById("bgMusic");
+const slideshow=document.getElementById("slideshow");
+const container=document.getElementById("letterContainer");
+const celebrationScreen=document.getElementById("celebration");
+
+const lines=[
+"All the time I’ve known you,",
+"you’ve shown me what love truly means.",
+"In my highs and in my lowest moments,",
+"you are all I ever need.",
+"With you, everything feels possible.",
+"And I want every future moment to be with you.",
+"You make me feel love at its deepest and purest form.",
+"You're everything that I'm not.",
+"So..."
+];
+
+const images=[
+"ourpicture.jpeg",
+"ourpicture2.jpeg",
+"ourpicture3.jpeg",
+"ourpicture4.jpeg",
+"ourpicture5.jpeg",
+"ourpicture6.jpeg"
+];
+
+let current=0;
+
+// Envelope click
+envelope.addEventListener("click",()=>{
+    envelope.classList.add("open");
+    setTimeout(()=>{
+        envelopeScreen.style.display="none";
+        startExperience();
+    },900);
+});
+
+// Start letter experience
+function startExperience(){
+    slideshow.style.backgroundImage=`url('${images[0]}')`;
+    music.volume=0.5;
+    music.play().catch(()=>{});
+    showNextLine();
+}
+
+// Show letter lines one by one
+function showNextLine(){
+    if(current>=lines.length){
+        setTimeout(()=>{
+            document.getElementById("proposal").style.display="block";
+        },1000);
+        return;
+    }
+
+    let imageIndex=current%images.length;
+    slideshow.style.backgroundImage=`url('${images[imageIndex]}')`;
+
+    const line=document.createElement("div");
+    line.className="line";
+    line.innerText=lines[current];
+    container.appendChild(line);
+
+    setTimeout(()=>{line.classList.add("show");},200);
+
+    current++;
+    setTimeout(showNextLine,3500);
+}
+
+// Celebration
+function celebrate(){
+    celebrationScreen.style.display="flex";
+    celebrationScreen.innerHTML="<h1>She Said YES 💖✨</h1>";
+
+    for(let i=0;i<25;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.animationDuration=(3+Math.random()*2)+"s";
+        celebrationScreen.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
+
